@@ -62,7 +62,7 @@ curl -X POST https://kaizen-lab.buildgeeks.dev/api/mcp \
 | `create_canvas` | 仮説キャンバス作成 | `project_id`, `name` |
 | `update_canvas` | 仮説キャンバス更新（名前・フェーズ）。phase: `ideation`, `problem-validation`, `solution-validation`, `mvp-building`, `growth` | `canvas_id` |
 | `delete_canvas` | 仮説キャンバス削除（関連付箋も削除） | `canvas_id` |
-| `get_pmf_score` | PMFスコア取得 | `project_id` |
+| `get_pmf_score` | PMFスコアと、証拠の出どころ（tags の `real` / `synthetic` / 不明）の件数を取得 | `project_id` |
 | `analyze_competitors` | 仮説キャンバスを元にAI競合分析を実行しDBに保存 | `canvas_id` |
 | `show_canvas_app` | MCP Apps 対応ホスト内で仮説キャンバスを read-only UI 表示（非対応ホストでは `get_canvas` と同じテキストを返す） | `canvas_id` |
 
@@ -161,7 +161,7 @@ UIは **Why/How/What ウィザード** 形式。`sections` にフラットなデ
 ### Personas & Interviews
 | Tool | Description | Required Args |
 |------|-------------|---------------|
-| `list_personas` | ペルソナ一覧 | `project_id` |
+| `list_personas` | ペルソナ一覧（新しい順、`limit` 既定 50・最大 100） | `project_id` |
 | `create_persona` | ペルソナ作成 | `project_id`, `name` |
 | `get_interview_records` | インタビュー記録取得 | `project_id` |
 | `create_interview` | インタビュー作成（実施日 `date` は YYYY-MM-DD で省略時は UTC の今日、`duration_minutes` は 1〜1440 分） | `project_id`, `title`, `date?`, `duration_minutes?` |
@@ -218,7 +218,7 @@ UIは **Why/How/What ウィザード** 形式。`sections` にフラットなデ
 | Tool | Description | Required Args |
 |------|-------------|---------------|
 | `create_decision_request` | 判断依頼を起票（同じ `source_ref` の open があれば既存を返す） | `project_id`, `title` |
-| `list_decision_requests` | 判断依頼一覧（`status`、`format: "json"` 可） | `project_id` |
+| `list_decision_requests` | 判断依頼一覧（`status`、`format: "json"`、`limit` 既定 50・最大 100） | `project_id` |
 | `get_decision_request` | 判断依頼詳細（`format: "json"` 可） | `project_id`, `request_id` |
 | `acknowledge_decision_request` | 回答を受けて何をしたかを添えて受領済みにする。期限切れの default がある open も受領でき、default が回答として確定する | `project_id`, `request_id`, `note` |
 | `cancel_decision_request` | open の判断依頼を取り消す | `project_id`, `request_id` |
