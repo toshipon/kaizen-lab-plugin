@@ -118,6 +118,7 @@ AI 擬似インタビュー機能もあり、仮説の初期検証に使える�
 - ペルソナの State Dimensions を踏まえて AI が「その人ならこう答える」応答を生成
 - 実施日 `date`（YYYY-MM-DD、省略時は UTC の今日）と所要時間 `duration_minutes`（1〜1440 分）を記録できる
 - key_insights, quotes, tags で構造化
+- tags の `real`（実在の人に聞いた記録）と `synthetic`（AI の擬似インタビュー）で証拠の出どころを分ける
 - 定性的な学びの源泉
 
 **ツール**: `get_interview_records`, `create_interview`
@@ -142,6 +143,7 @@ AI 擬似インタビュー機能もあり、仮説の初期検証に使える�
 
 プロジェクト全体の **仮説検証の進捗** を数値化。
 どれだけ検証が進んでいるか、学びが蓄積されているかを俯瞰する。
+インタビューと学びは tags の `real` / `synthetic` で数えた内訳も出る（どちらも無い行は「不明」。点数には影響しない）。
 
 **ツール**: `get_pmf_score`
 

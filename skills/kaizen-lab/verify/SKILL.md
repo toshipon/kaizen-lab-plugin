@@ -61,7 +61,7 @@ When a closed canvas has 未記入 in 定性結果:
 - `sections` **replaces the whole object**. Passing `sections: { what: { ... } }` erases the existing `why` and `how`.
 - `sections_patch` deep-merges into the stored sections. Arrays, strings and `null` replace the stored value. Use it for every partial update.
 - The two cannot be sent in the same call.
-- Unknown keys are not rejected, but they do not render. Do not guess key names — use the table below.
+- `sections_patch` rejects a field that is not in the table below (e.g. `why.expected`) with an error naming the allowed fields. `sections` does not reject unknown keys, but they do not render. Do not guess key names — use the table below.
 
 ## `sections` schema (quick reference)
 
