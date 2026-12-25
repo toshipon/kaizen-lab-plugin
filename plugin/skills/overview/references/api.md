@@ -13,7 +13,7 @@ API キーは Settings 画面で発行。
 
 ### Protocol Flow
 1. `initialize` → サーバー情報取得
-2. `tools/list` → 利用可能ツール一覧 (70ツール)
+2. `tools/list` → 利用可能ツール一覧 (71ツール)
 3. `tools/call` → ツール実行
 
 ### Example
@@ -40,7 +40,7 @@ curl -X POST https://kaizen-lab.buildgeeks.dev/api/mcp \
 
 ---
 
-## Available MCP Tools (70)
+## Available MCP Tools (71)
 
 表の引数の欄は必須の引数を並べる。`?` を付けたものは任意で、その他の任意の引数は `tools/list` の inputSchema を見る。
 
@@ -163,6 +163,7 @@ UIは **Why/How/What ウィザード** 形式。`sections` にフラットなデ
 |------|-------------|---------------|
 | `list_personas` | ペルソナ一覧（新しい順、`limit` 既定 50・最大 100） | `project_id` |
 | `create_persona` | ペルソナ作成 | `project_id`, `name` |
+| `delete_persona` | ペルソナ削除（オーナーのみ）。参照するインタビュー記録とジャーニーマップは残り、紐付けだけが外れる | `project_id`, `persona_id` |
 | `get_interview_records` | インタビュー記録取得 | `project_id` |
 | `create_interview` | インタビュー作成（実施日 `date` は YYYY-MM-DD で省略時は UTC の今日、`duration_minutes` は 1〜1440 分） | `project_id`, `title`, `date?`, `duration_minutes?` |
 

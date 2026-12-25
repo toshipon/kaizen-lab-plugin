@@ -81,7 +81,10 @@ AI擬似インタビューでは、質問に対してまず State Dimensions か
 その状態に基づいて応答を生成する。これにより「この人ならこう答えるだろう」という
 心理的整合性のある応答が得られる。
 
-**ツール**: `list_personas`, `create_persona`
+**ツール**: `list_personas`, `create_persona`, `delete_persona`
+
+`delete_persona` はプロジェクトのオーナーだけが使える。参照しているインタビュー記録とジャーニーマップは消えず、
+persona の紐付けだけが外れる。
 
 ### Phase 2: 検証する
 
@@ -313,11 +316,11 @@ MCP クライアント（Claude Desktop / Cursor 等）から接続：
 ```
 
 - エンドポイント: `POST https://kaizen-lab.buildgeeks.dev/api/mcp`
-- JSON-RPC 2.0 / Bearer token 認証 / 70ツール / ステートレス
+- JSON-RPC 2.0 / Bearer token 認証 / 71ツール / ステートレス
 
 ## API Reference
 
-See [references/api.md](references/api.md) for complete MCP tool documentation (70 tools with args).
+See [references/api.md](references/api.md) for complete MCP tool documentation (71 tools with args).
 
 ## DB Column Gotchas
 
